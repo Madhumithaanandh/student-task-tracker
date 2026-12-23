@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Task Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="logo">TaskFlow</div>
+
+        <nav>
+            <a href="/" class="active">Dashboard</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Student Task Tracker
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h1>Student Dashboard</h1>
+                <p>Manage your academic tasks efficiently.</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-icon">S</div>
+                <span>Student</span>
+            </div>
+        </header>
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-icon red">T</div>
+                <div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">C</div>
+                <div>
+                    <p>Completed Tasks</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">P</div>
+                <div>
+                    <p>Pending Tasks</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="task-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Organize and track your daily activities.</p>
+                </div>
+            </div>
+
+            <form method="POST" action="/" class="add-task-form">
+                <input
+                    type="text"
+                    name="task"
+                    placeholder="Enter a new task..."
+                    required
+                >
+
+                <button type="submit">+ Add Task</button>
+            </form>
+
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your tasks..."
+                >
+            </div>
+
+            <div class="task-list">
+
+                {% for task in tasks %}
+
+                <div class="task-item {% if task.completed %}completed{% endif %}">
+
+                    <div class="task-details">
+                        <div class="task-status">
+                            {% if task.completed %}
+                                ✓
+                            {% else %}
+                                ○
+                            {% endif %}
+                        </div>
+
+                        <span class="task-name">{{ task.name }}</span>
+                    </div>
+
+                    <div class="task-actions">
+
+                        {% if not task.completed %}
+                        <a href="/complete/{{ loop.index0 }}" class="complete-btn">
+                            Complete
+                        </a>
+                        {% endif %}
+
+                        <a href="/delete/{{ loop.index0 }}" class="delete-btn">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-state">
+                    <h3>No tasks available</h3>
+                    <p>Add your first task to get started!</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            Student Task Tracker | Stay Organized, Stay Productive
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
